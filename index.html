@@ -7,43 +7,107 @@
     <title>省市三级联动与GDP展示</title>
   </head>
   <body>
-    <div id="app" class="w-full max-w-4xl bg-white/80 backdrop-blur-xl rounded-2xl shadow-2xl p-8 border border-white/20 transition-all duration-500 hover:shadow-primary/10">
-      <h1 class="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 mb-8 tracking-tight drop-shadow-sm text-center">省市三级联动与GDP展示</h1>
-      
+    <div
+      id="app"
+      class="w-full max-w-4xl bg-white/80 backdrop-blur-xl rounded-2xl shadow-2xl p-8 border border-white/20 transition-all duration-500 hover:shadow-primary/10"
+    >
+      <h1
+        class="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 mb-8 tracking-tight drop-shadow-sm text-center"
+      >
+        省市三级联动与GDP展示
+      </h1>
+
       <div class="controls grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
         <div class="relative group">
-          <select id="province" class="w-full appearance-none bg-white border border-gray-300 hover:border-blue-400 text-gray-700 py-3 px-4 pr-8 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-300 cursor-pointer disabled:bg-gray-100 disabled:cursor-not-allowed">
+          <select
+            id="province"
+            class="w-full appearance-none bg-white border border-gray-300 hover:border-blue-400 text-gray-700 py-3 px-4 pr-8 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-300 cursor-pointer disabled:bg-gray-100 disabled:cursor-not-allowed"
+          >
             <option value="">请选择省份</option>
           </select>
-          <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-500 group-hover:text-blue-500 transition-colors">
-            <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+          <div
+            class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-500 group-hover:text-blue-500 transition-colors"
+          >
+            <svg
+              class="fill-current h-4 w-4"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 20 20"
+            >
+              <path
+                d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"
+              />
+            </svg>
           </div>
         </div>
 
         <div class="relative group">
-          <select id="city" disabled class="w-full appearance-none bg-white border border-gray-300 hover:border-blue-400 text-gray-700 py-3 px-4 pr-8 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-300 cursor-pointer disabled:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-60">
+          <select
+            id="city"
+            disabled
+            class="w-full appearance-none bg-white border border-gray-300 hover:border-blue-400 text-gray-700 py-3 px-4 pr-8 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-300 cursor-pointer disabled:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-60"
+          >
             <option value="">请选择城市</option>
           </select>
-          <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-500 group-hover:text-blue-500 transition-colors">
-            <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+          <div
+            class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-500 group-hover:text-blue-500 transition-colors"
+          >
+            <svg
+              class="fill-current h-4 w-4"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 20 20"
+            >
+              <path
+                d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"
+              />
+            </svg>
           </div>
         </div>
 
         <div class="relative group">
-          <select id="district" disabled class="w-full appearance-none bg-white border border-gray-300 hover:border-blue-400 text-gray-700 py-3 px-4 pr-8 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-300 cursor-pointer disabled:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-60">
+          <select
+            id="district"
+            disabled
+            class="w-full appearance-none bg-white border border-gray-300 hover:border-blue-400 text-gray-700 py-3 px-4 pr-8 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-300 cursor-pointer disabled:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-60"
+          >
             <option value="">请选择区县</option>
           </select>
-          <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-500 group-hover:text-blue-500 transition-colors">
-            <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+          <div
+            class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-500 group-hover:text-blue-500 transition-colors"
+          >
+            <svg
+              class="fill-current h-4 w-4"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 20 20"
+            >
+              <path
+                d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"
+              />
+            </svg>
           </div>
         </div>
       </div>
 
-      <div id="gdp-display" class="bg-gray-50 rounded-xl p-8 min-h-[450px] border border-gray-200 flex flex-col justify-center items-center text-gray-500 transition-all duration-500 shadow-inner">
+      <div
+        id="gdp-display"
+        class="bg-gray-50 rounded-xl p-8 min-h-[450px] border border-gray-200 flex flex-col justify-center items-center text-gray-500 transition-all duration-500 shadow-inner"
+      >
         <div class="text-center space-y-4">
-          <div class="w-16 h-16 bg-blue-100 text-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          <div
+            class="w-16 h-16 bg-blue-100 text-blue-500 rounded-full flex items-center justify-center mx-auto mb-4"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-8 w-8"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
+              />
             </svg>
           </div>
           <p class="text-lg font-medium">请选择一个区县查看GDP数据</p>

@@ -15,19 +15,22 @@
 
 ```text
 .
+├── .husky/                 # Git 钩子
+│   └── pre-commit          # 提交前: 自动执行构建校验
 ├── public/                 # 静态资源目录
-│   ├── data/              # 分省份的详细数据文件 (按需加载)
-│   ├── data.json          # 原始完整数据源
-│   ├── provinces.json     # 省份列表索引文件
+│   ├── data/               # 分省份的详细数据文件 (按需加载)
+│   ├── data.json           # 原始完整数据源
+│   ├── provinces.json      # 省份列表索引文件
 │   └── vite.svg
 ├── src/                    # 源代码目录
-│   ├── main.js            # 核心业务逻辑 (数据获取、联动处理、UI渲染)
-│   └── style.css          # 样式文件 (Tailwind CSS v4 配置)
-├── Dockerfile             # Docker 镜像构建文件
-├── docker-compose.yml     # Docker Compose 编排文件
-├── index.html             # 应用入口 HTML
-├── package.json           # 项目依赖配置
-└── vite.config.js         # Vite 构建配置
+│   ├── main.js             # 核心业务逻辑 (数据获取、联动处理、UI渲染)
+│   └── style.css           # 样式文件 (Tailwind CSS v4 配置)
+├── .gitignore              # Git 忽略规则
+├── Dockerfile              # Docker 镜像构建文件
+├── docker-compose.yml      # Docker Compose 编排文件
+├── index.html              # 应用入口 HTML
+├── package.json            # 项目依赖与脚本
+└── vite.config.js          # Vite 构建配置
 ```
 
 ## 🚀 项目部署与运行
@@ -37,17 +40,21 @@
 确保您的环境中已安装 Node.js (v18+)。
 
 1. **安装依赖**
+
    ```bash
    npm install
    ```
 
 2. **启动开发服务器**
+
    ```bash
    npm run dev
    ```
+
    启动后访问终端输出的本地地址（通常为 `http://localhost:5173`）。
 
 3. **构建生产版本**
+
    ```bash
    npm run build
    ```
@@ -57,27 +64,36 @@
 确保您的环境中已安装 Docker 和 Docker Compose。
 
 1. **一键启动服务**
+
    ```bash
    docker compose up -d --build
    ```
 
 2. **访问应用**
+
    在浏览器中访问 `http://localhost:3000` 即可使用。
 
 3. **停止服务**
+
    ```bash
    docker compose down
    ```
 
 ## 🛠️ 技术栈
 
-- **构建工具**: Vite 6
+- **构建工具**: Vite 7
 - **样式框架**: Tailwind CSS v4
 - **编程语言**: Vanilla JavaScript (ES Modules)
+- **Git 钩子**: Husky
 - **部署环境**: Nginx (Alpine Linux)
+
+## 🔧 提交前自动校验
+
+项目通过 Husky 在 `git commit` 前自动执行 `npm run build`，构建失败则阻止提交，确保入库代码始终可以通过 Vite 构建。
 
 ## 📝 数据说明
 
 项目演示数据来源于公开统计信息。
+
 - `public/provinces.json` 包含所有支持的省份列表。
 - `public/data/[code].json` 包含特定省份下的市、区结构及 GDP 数据。

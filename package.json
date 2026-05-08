@@ -6,7 +6,13 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "validate": "vite build",
+    "check": "powershell -ExecutionPolicy Bypass -File .githooks/check-code.ps1 all",
+    "check-staged": "powershell -ExecutionPolicy Bypass -File .githooks/check-code.ps1 staged",
+    "setup-hooks": "powershell -ExecutionPolicy Bypass -File setup-hooks.ps1",
+    "postinstall": "powershell -ExecutionPolicy Bypass -File setup-hooks.ps1",
+    "prepublishOnly": "npm run validate"
   },
   "devDependencies": {
     "vite": "^7.2.4"

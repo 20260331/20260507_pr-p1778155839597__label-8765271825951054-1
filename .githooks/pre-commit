@@ -1,0 +1,40 @@
+#!/bin/sh
+
+echo "========================================"
+echo "  Running pre-commit checks..."
+echo "========================================"
+
+echo ""
+echo "[1/2] Checking code quality..."
+if command -v powershell >/dev/null 2>&1; then
+  powershell -ExecutionPolicy Bypass -NoProfile -File ".githooks/check-code.ps1"
+  if [ $? -ne 0 ]; then
+    echo ""
+    echo "========================================"
+    echo "  ❌ Code quality check failed. Commit aborted."
+    echo "========================================"
+    echo ""
+    echo "  For help, see: CODE_CHECK_GUIDE.md"
+    echo "========================================"
+    exit 1
+  fi
+fi
+
+echo ""
+echo "[2/2] Running build validation..."
+if ! npm run build; then
+  echo ""
+  echo "========================================"
+  echo "  ❌ Build failed. Commit aborted."
+  echo "========================================"
+  echo ""
+  echo "  For help, see: CODE_CHECK_GUIDE.md"
+  echo "========================================"
+  exit 1
+fi
+
+echo ""
+echo "========================================"
+echo "  ✅ All checks passed. Committing..."
+echo "========================================"
+exit 0
